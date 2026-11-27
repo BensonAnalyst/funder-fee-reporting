@@ -1,0 +1,9 @@
+__pycache__/
+*.egg-info/
+.venv/
+.pytest_cache/
+.env
+
+# Never commit real client or finance data
+data/
+output/

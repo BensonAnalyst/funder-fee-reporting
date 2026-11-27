@@ -1,0 +1,23 @@
+# Pipeline settings. Override the period on the command line: --period 2026-10
+source: mock            # mock = sample CSVs in data/raw, netsuite = pull via SuiteQL
+
+paths:
+  raw: data/raw
+  warehouse: data/warehouse.duckdb
+  reports: output/reports
+  powerbi: output/powerbi
+  audit: output/audit
+
+checks:
+  means_test_valid_months: 24       # a means test older than this is treated as expired
+  min_attendance_days_for_claim: 8  # minimum days attended in a month to claim funding
+  gl_variance_tolerance: 1.00       # SGD difference allowed between invoices and the GL
+
+netsuite:
+  # Credentials come from environment variables, never from this file:
+  # NS_ACCOUNT_ID, NS_CONSUMER_KEY, NS_CONSUMER_SECRET, NS_TOKEN_ID, NS_TOKEN_SECRET
+  page_size: 1000
+  queries:                          # SuiteQL files -> raw CSV names
+    invoices: sql/netsuite/invoices.sql
+    payments: sql/netsuite/payments.sql
+    gl_revenue: sql/netsuite/gl_revenue.sql

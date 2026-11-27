@@ -1,0 +1,14 @@
+# EXAMPLE FUNDERS. Rename and set the claim rules to match each funding agreement.
+# claim_basis:
+#   subsidy    -> claim = the subsidy given to each eligible client that month
+#   per_capita -> claim = a fixed amount per eligible client per month
+
+funders:
+  FUNDER_A:
+    name: "Funder A - adult disability services (example)"
+    claim_basis: subsidy
+    per_capita_monthly: null
+  FUNDER_B:
+    name: "Funder B - special education (example)"
+    claim_basis: per_capita
+    per_capita_monthly: 1200.00

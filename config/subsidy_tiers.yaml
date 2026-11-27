@@ -1,0 +1,32 @@
+# EXAMPLE VALUES ONLY.
+# Replace the fees, income bands and subsidy rates with the schedule your
+# organisation is actually funded on. Bands use per-capita household income
+# (PCHI); max_pchi is inclusive and null means "and above".
+
+programmes:
+  DAY_ACTIVITY:
+    funder: FUNDER_A
+    gross_monthly_fee: 1500.00
+    tiers:
+      - {max_pchi: 1500, subsidy_pct: 0.90}
+      - {max_pchi: 2500, subsidy_pct: 0.75}
+      - {max_pchi: 3500, subsidy_pct: 0.50}
+      - {max_pchi: 4800, subsidy_pct: 0.25}
+      - {max_pchi: null, subsidy_pct: 0.00}
+
+  HOSTEL:
+    funder: FUNDER_A
+    gross_monthly_fee: 2200.00
+    tiers:
+      - {max_pchi: 1500, subsidy_pct: 0.85}
+      - {max_pchi: 2500, subsidy_pct: 0.70}
+      - {max_pchi: 3500, subsidy_pct: 0.45}
+      - {max_pchi: 4800, subsidy_pct: 0.20}
+      - {max_pchi: null, subsidy_pct: 0.00}
+
+  SCHOOL:
+    funder: FUNDER_B
+    gross_monthly_fee: 150.00
+    tiers:
+      - {max_pchi: 2500, subsidy_pct: 1.00}
+      - {max_pchi: null, subsidy_pct: 0.50}
