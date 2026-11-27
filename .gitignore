@@ -7,3 +7,4 @@ __pycache__/
 # Never commit real client or finance data
 data/
 output/
+.DS_Store
